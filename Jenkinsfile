@@ -3,8 +3,8 @@ pipeline {
     agent any
 
     environment {
-        IMAGE_NAME = "docker.io/<dockerhub-username>/<application-name>"
-        IMAGE_TAG  = "${env.BUILD_NUMBER}" // or "1.0"
+        IMAGE_NAME = "docker.io/takenpanther292/webapp"
+        IMAGE_TAG  = "${env.BUILD_NUMBER}"
     }
     stages {
         stage('Build & Test') {
