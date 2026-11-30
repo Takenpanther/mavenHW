@@ -3,8 +3,8 @@
   <groupId>HW12</groupId>
   <artifactId>HW12</artifactId>
   <version>0.0.1-SNAPSHOT</version>
-  <build>
   <packaging>war</packaging>
+  <build>
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
