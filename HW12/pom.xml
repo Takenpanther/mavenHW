@@ -4,6 +4,7 @@
   <artifactId>HW12</artifactId>
   <version>0.0.1-SNAPSHOT</version>
   <build>
+  <packaging>war</packaging>
     <plugins>
       <plugin>
         <artifactId>maven-compiler-plugin</artifactId>
