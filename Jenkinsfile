@@ -19,7 +19,7 @@ pipeline {
         
         stage('Build & Test') {
             steps {
-                bat 'mvn clean verify'
+                bat 'mvn -f HW12/pom.xml clean verify'
             }
         }
         
