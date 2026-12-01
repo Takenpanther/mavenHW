@@ -16,7 +16,7 @@ pipeline {
         
         stage('Build & Test') {
             steps {
-                bat 'mv clean verify'
+                bat 'mvn clean verify'
             }
         }
         
