@@ -7,16 +7,25 @@ pipeline {
         IMAGE_TAG  = "${env.BUILD_NUMBER}"
     }
     stages {
-        stage('Build & Test') {
+        stage('Checkout') {
             steps {
-                sh 'mv clean verify'
+                checkout scm
+                bat 'git branch -a && ls -la'
             }
         }
+        
+        stage('Build & Test') {
+            steps {
+                bat 'mv clean verify'
+            }
+        }
+        
         stage('Build Docker Image') {
             steps {
                 bat "docker build -t ${IMAGE_NAME}:${IMAGE_TAG} ."
             }
         }
+        
         stage('Push to Docker') {
             steps {
                 withCredentials([usernamePassword(
@@ -34,9 +43,8 @@ pipeline {
         stage('Deploy to K8s') {
             steps {
                 withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
-                    sh '''
-                        kubectl apply -f k8s/ -n <your-namespace>
-                    '''
+                    
+                       bat 'kubectl apply -f k8s/ -n jenkins'
                 }
             }
         }
@@ -44,11 +52,11 @@ pipeline {
         stage('Deployment Verification') {
             steps {
                 withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
-                    sh '''
-                        kubectl rollout status deployment/webapp --timeout=120s
-                        kubectl get pods
-                        kubectl get service
-                    '''
+                 
+                    bat 'kubectl rollout status deployment/webapp --timeout=120s'
+                    bat 'kubectl get pods'
+                    bat 'kubectl get service'
+                
                 }
             }
         }
