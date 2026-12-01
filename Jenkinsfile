@@ -31,5 +31,25 @@ pipeline {
             }
         }
         
-    }
+        stage('Deploy to K8s') {
+            steps {
+                withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
+                    sh '''
+                        kubectl apply -f k8s/ -n <your-namespace>
+                    '''
+                }
+            }
+        }
+        
+        stage('Deployment Verification') {
+            steps {
+                withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
+                    sh '''
+                        kubectl rollout status deployment/webapp --timeout=120s
+                        kubectl get pods
+                        kubectl get service
+                    '''
+                }
+            }
+        }
 }
