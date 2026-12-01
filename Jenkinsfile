@@ -5,6 +5,7 @@ pipeline {
     environment {
         IMAGE_NAME = "docker.io/takenpanther292/webapp"
         IMAGE_TAG  = "${env.BUILD_NUMBER}"
+        DOCKER_HUB = credentials('')
     }
     stages {
         stage('Build & Test') {
