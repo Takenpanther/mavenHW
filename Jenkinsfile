@@ -2,6 +2,9 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'Maven3'
+    }
     environment {
         IMAGE_NAME = "docker.io/takenpanther292/webapp"
         IMAGE_TAG  = "${env.BUILD_NUMBER}"
