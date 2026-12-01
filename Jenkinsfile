@@ -6,7 +6,7 @@ pipeline {
         maven 'MAVEN_HOME'
     }
     environment {
-        IMAGE_NAME = "docker.io/takenpanther292/webapp"
+        IMAGE_NAME = "takenpanther292/webapp"
         IMAGE_TAG  = "${env.BUILD_NUMBER}"
     }
     stages {
@@ -25,7 +25,7 @@ pipeline {
         
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
+                bat 'docker build -t docker.io/%IMAGE_NAME%:%IMAGE_TAG% .'
             }
         }
         
