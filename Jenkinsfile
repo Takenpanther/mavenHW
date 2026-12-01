@@ -3,7 +3,7 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven3'
+        maven 'MAVEN_HOME'
     }
     environment {
         IMAGE_NAME = "docker.io/takenpanther292/webapp"
