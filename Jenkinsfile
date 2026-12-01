@@ -44,7 +44,8 @@ pipeline {
             steps {
                 withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
                     
-                       bat 'kubectl apply -f k8s/ -n jenkins'
+                     bat 'kubectl apply -f k8s/ -n jenkins'
+                     bat "kubectl set image deployment/java-web-app java-web-app=${IMAGE_NAME}:${IMAGE_TAG} -n jenkins"
                 }
             }
         }
