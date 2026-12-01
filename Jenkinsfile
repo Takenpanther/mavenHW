@@ -10,7 +10,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 checkout scm
-                bat 'git branch -a && ls -la'
+                bat 'git branch -a && dir'
             }
         }
         
