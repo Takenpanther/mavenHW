@@ -36,8 +36,8 @@ pipeline {
                     usernameVariable: 'DOCKER_USER',
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
-                    bat 'echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin'
-                    bat 'docker push ${IMAGE_NAME}:${IMAGE_TAG}'
+                    bat 'echo "%DOCKER_PASS%" | docker login -u "%DOCKER_USER%" --password-stdin'
+                    bat 'docker push %IMAGE_NAME%:%IMAGE_TAG%'
                     bat 'docker logout'
                 }
             }
@@ -48,7 +48,7 @@ pipeline {
                 withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
                     
                      bat 'kubectl apply -f k8s/ -n jenkins'
-                     bat "kubectl set image deployment/java-web-app java-web-app=${IMAGE_NAME}:${IMAGE_TAG} -n jenkins"
+                     bat "kubectl set image deployment/java-web-app java-web-app=%IMAGE_NAME%:%IMAGE_TAG% -n jenkins"
                 }
             }
         }
