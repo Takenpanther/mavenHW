@@ -48,7 +48,7 @@ pipeline {
                 withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
                     
                      bat 'kubectl apply -f k8s/ -n jenkins'
-                     bat 'kubectl set image deployment/java-web-app java-web-app=%IMAGE_NAME%:%IMAGE_TAG% -n jenkins'
+                     bat 'kubectl set image deploy/java-web-app java-web-app=%IMAGE_NAME%:%IMAGE_TAG% -n jenkins'
                 }
             }
         }
@@ -57,7 +57,7 @@ pipeline {
             steps {
                 withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
                  
-                    bat 'kubectl rollout status deployment/webapp --timeout=120s'
+                    bat 'kubectl rollout status deploy/webapp --timeout=120s'
                     bat 'kubectl get pods'
                     bat 'kubectl get service'
                 
