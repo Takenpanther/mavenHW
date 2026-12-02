@@ -57,9 +57,9 @@ pipeline {
             steps {
                 withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
                  
-                    bat 'kubectl rollout status deployment/webapp --timeout=120s'
-                    bat 'kubectl get pods'
-                    bat 'kubectl get service'
+                    bat 'kubectl rollout status deployment/webapp -jenkins --timeout=120s'
+                    bat 'kubectl get pods -n jenkins'
+                    bat 'kubectl get service -n jenkins'
                 
                 }
             }
