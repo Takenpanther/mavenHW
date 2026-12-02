@@ -13,19 +13,19 @@ pipeline {
         stage('Checkout') {
             steps {
                 checkout scm
-                bat 'git branch -a && dir'
+                sh 'git branch -a && dir'
             }
         }
         
         stage('Build & Test') {
             steps {
-                bat 'mvn -f HW12/pom.xml clean verify'
+                sh 'mvn -f HW12/pom.xml clean verify'
             }
         }
         
         stage('Build Docker Image') {
             steps {
-                bat 'docker build -t docker.io/%IMAGE_NAME%:%IMAGE_TAG% .'
+                sh 'docker build -t docker.io/%IMAGE_NAME%:%IMAGE_TAG% .'
             }
         }
         
@@ -36,9 +36,9 @@ pipeline {
                     usernameVariable: 'DOCKER_USER',
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
-                    bat 'echo %DOCKER_PASS%| docker login -u %DOCKER_USER% --password-stdin'
-                    bat 'docker push %IMAGE_NAME%:%IMAGE_TAG%'
-                    bat 'docker logout'
+                    sh 'echo %DOCKER_PASS%| docker login -u %DOCKER_USER% --password-stdin'
+                    sh 'docker push %IMAGE_NAME%:%IMAGE_TAG%'
+                    sh 'docker logout'
                 }
             }
         }
@@ -47,8 +47,8 @@ pipeline {
             steps {
                 withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
                     
-                     bat 'kubectl apply -f k8s/ -n jenkins'
-                     bat 'kubectl set image deployment/webapp webapp=%IMAGE_NAME%:%IMAGE_TAG% -n jenkins'
+                     sh 'kubectl apply -f k8s/ -n jenkins'
+                     sh 'kubectl set image deployment/webapp webapp=%IMAGE_NAME%:%IMAGE_TAG% -n jenkins'
                 }
             }
         }
@@ -57,9 +57,8 @@ pipeline {
             steps {
                 withKubeConfig([credentialsId: 'k8s-kubeconfig']) {
                  
-                    bat 'kubectl rollout status deployment/webapp -n jenkins --timeout=120s'
-                    bat 'kubectl get pods -n jenkins'
-                    bat 'kubectl get service -n jenkins'
+                    sh 'kubectl rollout status deployment/webapp -n jenkins --timeout=120s'
+                    sh 'kubectl get pods, service -n jenkins'
                 
                 }
             }
