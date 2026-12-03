@@ -11,7 +11,7 @@ deployed to Kubernetes, and automated with a Jenkins CI/CD pipeline.
 
 # Build Commands
 - run mvn -f HW12/pom.xml clean verify
-- 
+
 # Main Files
 - pom.xml: The Maven Project file that defines the project metadata, dependencies, and packaging format.
 - src/: The source code of the project.
